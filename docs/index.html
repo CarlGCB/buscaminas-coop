@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Buscaminas Coop</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<div id="menu">
+  <h1>BUSCAMINAS COOP</h1>
+  <button id="btn-create">Crear Sala</button>
+  <button id="btn-join">Unirse a Sala</button>
+</div>
+
+<div id="create-room" class="hidden">
+  <h1>Crear Sala</h1>
+  <label>Nombre de sala: <input type="text" id="input-room-name" placeholder="Nombre obligatorio"></label>
+  <label>Filas: <input type="number" id="input-rows" value="10" min="5" max="40"></label>
+  <label>Columnas: <input type="number" id="input-cols" value="10" min="5" max="40"></label>
+  <label>Minas: <input type="number" id="input-mines" value="15" min="1"></label>
+  <label>Máx jugadores: <input type="number" id="input-maxPlayers" value="2" min="1" max="10"></label>
+
+  <hr>
+
+  <label>Tu nombre: <input type="text" id="creator-player-name" placeholder="Tu nombre (obligatorio)"></label>
+  <div class="palette" id="creator-palette"></div>
+
+  <button id="btn-create-room">Crear</button>
+  <button class="btn-back">Volver</button>
+  <div id="create-error" class="form-error"></div>
+</div>
+
+<div id="join-room" class="hidden">
+  <h1>Unirse a Sala</h1>
+  <ul id="rooms-list"></ul>
+  <button class="btn-back">Volver</button>
+  <div id="join-error" class="form-error"></div>
+</div>
+
+<div id="pick-player" class="hidden">
+  <h2 id="pick-player-title">Únete a la sala</h2>
+  <input type="hidden" id="pick-room-id" />
+  <label>Tu nombre: <input type="text" id="picker-player-name" placeholder="Tu nombre"></label>
+  <div class="palette" id="picker-palette"></div>
+  <button id="btn-pick-confirm">Confirmar</button>
+  <button id="btn-pick-cancel">Cancelar</button>
+  <div id="pick-error" class="form-error"></div>
+</div>
+
+<div id="game-screen" class="hidden">
+  <div id="top-bar">
+    <div id="top-row">
+      <div id="room-title">Sala: --</div>
+      <div id="leave-wrapper">
+        <button id="btn-restart" class="muted" disabled>Volver a jugar</button>
+        <button id="btn-leave" class="hidden">Salir de sala</button>
+      </div>
+    </div>
+
+    <div id="middle-row">
+      <div id="info">💣 Minas: <span id="total-mines">0</span> &nbsp;&nbsp; 🚩 Banderas: <span id="flags-count">0</span></div>
+    </div>
+
+    <div id="below-row">
+      <div id="status-text" class="status hidden"></div>
+    </div>
+  </div>
+
+  <div class="canvas-wrapper">
+    <div class="canvas-inner">
+      <canvas id="game"></canvas>
+    </div>
+  </div>
+
+  <!-- Panel ocultable con la lista de jugadores (aparece con Tab) -->
+  <div id="players-panel" class="hidden" aria-hidden="true"></div>
+</div>
+
+<script src="client.js"></script>
+</body>
+</html>
